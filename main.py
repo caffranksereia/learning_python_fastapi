@@ -1,6 +1,7 @@
 import uvicorn
 from fastapi import FastAPI
 
+from src.routes.auth_routes import router as auth_routes
 from src.routes.curse_routes import router as course_router
 from src.routes.root_routes import router as root_routes
 from src.schemas.server_config import ServerConfig
@@ -11,6 +12,7 @@ app = FastAPI(
 
 app.include_router(router=root_routes)
 app.include_router(router=course_router)
+app.include_router(router=auth_routes)
 
 
 def get_config() -> ServerConfig:  # -> dict[str, Any]:# -> dict[str, Any]:
