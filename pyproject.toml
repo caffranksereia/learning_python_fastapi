@@ -1,16 +1,27 @@
 [tool.ruff]
 line-length = 88
 target-version = "py313"
+extend-exclude = ["migrations", "build", "dist"]
 
 [tool.ruff.lint]
 select = [
-    "E",
-    "F",
-    "I",
-    "B",
-    "UP",
+    "E",   # Pycodestyle
+    "F",   # Pyflakes
+    "I",   # Import sorting
+    "B",   # Flake8-bugbear
+    "UP",  # Pyupgrade
 ]
 
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
+[tool.black]
+line-length = 88
+target-version = ["py313"]
+skip-string-normalization = false
+extend-exclude = '''
+/(
+    \.venv
+    | venv
+    | migrations
+    | build
+    | dist
+)/
+'''

@@ -15,6 +15,7 @@
       "source.organizeImports.ruff": "explicit"
     }
   },
+  "black-formatter.importStrategy": "fromEnvironment",
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true
 }
