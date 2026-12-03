@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from src.models.models import Course
+from src.schemas.courses_schemas import Course
 
 courses: list[Course] = [
     Course(

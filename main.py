@@ -1,16 +1,19 @@
 import uvicorn
 from fastapi import FastAPI
 
-from src.models.server_config_models import ServerConfig
-from src.routes.curses_routes import router as course_router
+from src.routes.curse_routes import router as course_router
 from src.routes.root_routes import router as root_routes
+from src.schemas.server_config import ServerConfig
 
-app = FastAPI(title="Learning FastApi", version="1.0.0")
+app = FastAPI(
+    title="API Courses JeKa", version="0.0.1", description="API for courses JeKa"
+)
 
 app.include_router(router=root_routes)
 app.include_router(router=course_router)
 
-def get_config()-> ServerConfig:# -> dict[str, Any]:# -> dict[str, Any]:
+
+def get_config() -> ServerConfig:  # -> dict[str, Any]:# -> dict[str, Any]:
     return {
         "app": "main:app",
         "host": "127.0.0.1",
